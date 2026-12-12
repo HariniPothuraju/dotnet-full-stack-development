@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Login to your account</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter Your Email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter Your Password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p>
+            Don't have an account?
+            <a href="register.html">Register</a>
+        </p>
+
+    </div>
+
+    <script>
+
+        let loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            let registeredUser = JSON.parse(
+                localStorage.getItem("user")
+            );
+
+            if (registeredUser === null) {
+
+                document.getElementById("message").innerText =
+                    "Please register first!";
+
+                return;
+            }
+
+            if (
+                registeredUser.email === email &&
+                registeredUser.password === password
+            ) {
+
+                sessionStorage.setItem("loggedIn", "true");
+
+                window.location.href = "home.html";
+
+            } else {
+
+                document.getElementById("message").innerText =
+                    "Invalid Email or Password!";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

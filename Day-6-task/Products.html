@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #productContainer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .productCard {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow-wrap: anywhere;
+        }
+
+        .productCard img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        }
+
+        .productCard h3 {
+            color: #333;
+        }
+
+        .productCard p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .thumbnailLink {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        .price {
+            color: green !important;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .discount {
+            color: red !important;
+            font-weight: bold;
+        }
+
+        @media (max-width: 800px) {
+            #productContainer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            #productContainer {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Product Details</h1>
+
+    <div id="productContainer"></div>
+
+    <script>
+
+        fetch("https://dummyjson.com/products")
+
+        .then((response) => {
+            return response.json();
+        })
+
+        .then((data) => {
+
+            let products = data.products;
+
+            let container = document.getElementById("productContainer");
+
+            products.forEach((product) => {
+
+                let card = document.createElement("div");
+                card.className = "productCard";
+
+                // 1. Product Image
+                let image = document.createElement("img");
+                image.src = product.thumbnail;
+                image.alt = product.title;
+
+                // 2. Thumbnail Clickable Link
+                let thumbnail = document.createElement("a");
+                thumbnail.href = product.thumbnail;
+                thumbnail.innerText = "View Thumbnail";
+                thumbnail.className = "thumbnailLink";
+                thumbnail.target = "_blank";
+
+                let thumbnailText = document.createElement("p");
+                thumbnailText.appendChild(thumbnail);
+
+                // 3. Product Title
+                let title = document.createElement("h3");
+                title.innerText = product.title;
+
+                // 4. Product Description
+                let description = document.createElement("p");
+                description.innerText = product.description;
+
+                // 5. Product Rating
+                let rating = document.createElement("p");
+                rating.innerText = "Rating: " + product.rating;
+
+                // 6. Discount Percentage
+                let discount = document.createElement("p");
+                discount.className = "discount";
+                discount.innerText = "Discount: " + product.discountPercentage + "%";
+
+                // 7. Product Price
+                let price = document.createElement("p");
+                price.className = "price";
+                price.innerText = "Price: $" + product.price;
+
+                // 8. Product Category
+                let category = document.createElement("p");
+                category.innerText = "Category: " + product.category;
+
+                // 9. Product Brand
+                let brand = document.createElement("p");
+                brand.innerText = "Brand: " + (product.brand || "Not available");
+
+                // Append all elements to card
+                card.appendChild(image);
+                card.appendChild(thumbnailText);
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(rating);
+                card.appendChild(discount);
+                card.appendChild(price);
+                card.appendChild(category);
+                card.appendChild(brand);
+
+                // Append card to container
+                container.appendChild(card);
+
+            });
+
+        })
+
+        .catch((error) => {
+            console.log("Error:", error);
+        });
+
+    </script>
+
+</body>
+</html>
